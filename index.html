@@ -1,1 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
 
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MaisonTemperature</title>
+
+    <link rel="stylesheet" href="static/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="static/script.js" defer></script>
+
+</head>
+
+<body>
+
+    <h1>🏠 MaisonTemperature</h1>
+
+    <!-- NAVIGATION ENTRE LES JOURS -->
+
+    <div class="date-navigation">
+
+        <a href="#" id="previousDay" hidden>
+            ⬅️ Jour précédent
+        </a>
+
+        <input
+            type="date"
+            id="selectedDate"
+        >
+
+        <a href="#" id="nextDay" hidden>
+            Jour suivant ➡️
+        </a>
+
+    </div>
+
+
+    <!-- DERNIERES MESURES -->
+
+    <div class="dashboard-summary">
+
+        <div class="card">
+
+            <div class="sensor-cards" id="sensorCards">
+
+                <!-- Généré par JavaScript -->
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- GRAPHIQUE TEMPERATURE -->
+
+    <h2>🌡️ Température</h2>
+
+    <canvas id="temperatureChart"></canvas>
+
+
+    <!-- GRAPHIQUE HUMIDITE -->
+
+    <h2>💧 Humidité</h2>
+
+    <canvas id="humidityChart"></canvas>
+
+
+    <!-- RESUME JOURNALIER -->
+
+    <div class="card">
+
+        <h2>Résumé du jour</h2>
+
+        <div id="dailySummary">
+
+            <!-- Généré par JavaScript -->
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
