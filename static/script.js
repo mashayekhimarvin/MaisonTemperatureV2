@@ -78,8 +78,9 @@ function heureParis(dateString) {
 }
 
 
-// Convertit le début d'une journée française en UTC.
-// Gère automatiquement les changements d'heure.
+// =====================================================
+// CONVERSION JOURNEE FRANCAISE VERS UTC
+// =====================================================
 
 function debutJourUTC(dateString) {
 
@@ -182,7 +183,7 @@ async function recupererMesures(dateSelectionnee) {
 
 
 // =====================================================
-// DERNIERE MESURE
+// DERNIERE MESURE PAR PIECE
 // =====================================================
 
 function derniereMesureParPiece(mesures) {
@@ -190,9 +191,7 @@ function derniereMesureParPiece(mesures) {
     const resultat = {};
 
     for (const mesure of mesures) {
-
         resultat[mesure.piece] = mesure;
-
     }
 
     return resultat;
@@ -356,10 +355,6 @@ function afficherGraphiques(mesures) {
         });
     }
 
-    // Axe X commun, avec les heures françaises.
-    // Les timestamps permettent de conserver l'ordre exact,
-    // même lors des changements d'heure.
-
     const instants = [
         ...new Set(
             mesures.map(
@@ -404,7 +399,6 @@ function afficherGraphiques(mesures) {
             },
             options: {
                 responsive: true,
-                maintainAspectRatio: false,
                 interaction: {
                     mode: "index",
                     intersect: false
@@ -425,7 +419,6 @@ function afficherGraphiques(mesures) {
             },
             options: {
                 responsive: true,
-                maintainAspectRatio: false,
                 interaction: {
                     mode: "index",
                     intersect: false
@@ -437,7 +430,7 @@ function afficherGraphiques(mesures) {
 
 
 // =====================================================
-// RESUME JOURNALIER
+// RESUME JOURNALIER MIN / MAX
 // =====================================================
 
 function afficherResume(mesures) {
@@ -518,7 +511,7 @@ async function jourContientMesures(dateString) {
 
 
 // =====================================================
-// NAVIGATION
+// NAVIGATION ENTRE LES JOURS
 // =====================================================
 
 async function actualiserNavigation(dateSelectionnee) {
