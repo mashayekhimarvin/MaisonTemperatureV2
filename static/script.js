@@ -404,6 +404,7 @@ function afficherGraphiques(mesures) {
             },
             options: {
                 responsive: true,
+                maintainAspectRatio: false,
                 interaction: {
                     mode: "index",
                     intersect: false
@@ -424,6 +425,7 @@ function afficherGraphiques(mesures) {
             },
             options: {
                 responsive: true,
+                maintainAspectRatio: false,
                 interaction: {
                     mode: "index",
                     intersect: false
