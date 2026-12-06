@@ -382,7 +382,7 @@ function afficherGraphiques(mesures) {
                 data: instants.map(
                     instant => valeurs.get(instant) ?? null
                 ),
-                spanGaps: false
+                spanGaps: true
             };
         });
     }
@@ -399,6 +399,7 @@ function afficherGraphiques(mesures) {
             },
             options: {
                 responsive: true,
+                maintainAspectRatio: false,
                 interaction: {
                     mode: "index",
                     intersect: false
@@ -419,6 +420,7 @@ function afficherGraphiques(mesures) {
             },
             options: {
                 responsive: true,
+                maintainAspectRatio: false,
                 interaction: {
                     mode: "index",
                     intersect: false
