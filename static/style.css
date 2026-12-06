@@ -222,3 +222,49 @@ tr:hover {
     }
 
 }
+
+/* Connexion */
+
+.login-page {
+    max-width: 36*px;
+    margin: 60px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.login-page form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.login-page input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.login-page button {
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: #3498db;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#loginError {
+    color: #c0392b;
+    font-size: 0.9rem;
+}
+
+/* Respecter les éléments masqués */
+
+[hidden] {
+    display: none !important;
+}

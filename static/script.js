@@ -13,6 +13,53 @@ const db = supabase.createClient(
     SUPABASE_KEY
 );
 
+// =====================================================
+// AUTHENTIFICATION SUPABASE
+// =====================================================
+
+function afficherConnexion() {
+
+    document.getElementById("loginPage").hidden = false;
+    document.getElementById("dashboard").hidden = true;
+}
+
+function afficherDashboard() {
+
+    document.getElementById("loginPage").hidden = true;
+    document.getElementById("dashboard").hidden = false;
+}
+
+async function verifierSession() {
+
+    const { data, error } = await db.auth.getUser();
+
+    if (error || !data.user) {
+        afficherConnexion();
+        return;
+    }
+
+    afficherDashboard();
+    await chargerDashboard();
+}
+
+async function connecterUtilisateur(email, password) {
+
+    const { error } = await db.auth.signInWithPassword({
+        email,
+        password
+    });
+
+    if (error) {
+        document.getElementById("loginError").textContent =
+            "Adresse e-mail ou mot de passe incorrect.";
+        return;
+    }
+
+    document.getElementById("loginError").textContent = "";
+
+    afficherDashboard();
+    await chargerDashboard();
+}
 
 // =====================================================
 // VARIABLES
@@ -594,7 +641,7 @@ async function chargerDashboard() {
 // EVENEMENTS
 // =====================================================
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
 
     const dateInput =
         document.getElementById("selectedDate");
@@ -609,6 +656,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    chargerDashboard();
+    const loginForm =
+        document.getElementById("loginForm");
+
+    loginForm.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const email =
+            document.getElementById("loginEmail").value;
+
+        const password =
+            document.getElementById("loginPassword").value;
+
+        await connecterUtilisateur(email, password);
+    });
+
+    // Vérification de la session au chargement
+    await verifierSession();
 
 });

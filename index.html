@@ -20,6 +20,44 @@
 
 <body>
 
+    <!-- CONNEXION -->
+    <div id="loginPage" class="login-page">
+
+        <h2>Connexion MaisonTemperature</h2>
+
+        <form id="loginForm">
+
+            <input
+                type="email"
+                id="loginEmail"
+                name="email"
+                placeholder="Adresse e-mail"
+                autocomplete="username"
+                autocapitalize="none"
+                spellcheck="false"
+                required
+            >
+
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Mot de passe"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">
+                Se connecter
+            </button>
+
+        </form>
+
+        <p id="loginError"></p>
+
+    </div>
+
+    <div id="dashboard" hidden>
+
     <h1>🏠 MaisonTemperature</h1>
 
     <!-- NAVIGATION ENTRE LES JOURS -->
@@ -91,6 +129,7 @@
 
     </div>
 
+</div>
 </body>
 
 </html>
