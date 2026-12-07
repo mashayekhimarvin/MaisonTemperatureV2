@@ -386,6 +386,8 @@ function afficherGraphiques(mesures) {
             borderColor: couleurs[piece],
             backgroundColor: couleurs[piece],
             fill: false,
+            pointRadius: 0,
+            pointHoverRadius: 5,
             tension: 0.2
         });
 
@@ -398,6 +400,8 @@ function afficherGraphiques(mesures) {
             borderColor: couleurs[piece],
             backgroundColor: couleurs[piece],
             fill: false,
+            pointRadius: 0,
+            pointHoverRadius: 5,
             tension: 0.2
         });
     }
